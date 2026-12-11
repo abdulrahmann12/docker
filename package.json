@@ -12,7 +12,8 @@
     "start-dev": "nodemon --legacy-watch src/index.js"
   },
   "dependencies": {
-    "express": "^5.3.0"
+    "express": "^5.3.0",
+    "mongoose": "^9.13.4"
   },
   "devDependencies": {
     "nodemon": "^3.1.14"
