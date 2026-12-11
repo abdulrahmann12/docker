@@ -18,7 +18,6 @@ mongoose.connect(URI).then(() => {
     console.error("Error connecting to MongoDB:", err);
 });
 
-
 app.get("/", (req, res) => {
     res.send('<h1>Welcome to my server</h1><p>This is a simple Express.js server.</p><p>Feel free to explore and modify the code as needed.</p> ');
 });
