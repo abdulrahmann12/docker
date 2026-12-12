@@ -1,9 +1,29 @@
 const express = require("express");
 const mongoose = require("mongoose");
+const redis = require("redis");
 
 const PORT = process.env.PORT || 4000;
 const app = express();
 
+// connect to Redis
+
+const R_HOST = process.env.REDIS_HOST || "redis";
+const R_PORT = process.env.REDIS_PORT || 6379;
+const client  = redis.createClient({
+    url: `redis://${R_HOST}:${R_PORT}`
+});
+
+client.on("error", (err) => {
+    console.error("Redis connection error:", err);
+});
+client.on("connect", () => {
+    console.log("Connected to Redis");
+});
+
+client.connect();
+
+
+// connect to MongoDB
 const DB_USER = process.env.DB_USER || "root";
 const DB_PASSWORD = process.env.DB_PASSWORD || "example";
 const DB_HOST = process.env.DB_HOST || "mongo";
@@ -19,8 +39,19 @@ mongoose.connect(URI).then(() => {
 });
 
 app.get("/", (req, res) => {
-    res.send('<h1>Welcome to my server</h1><p>This is a simple Express.js server.</p><p>Feel free to explore and modify the code as needed.</p> ');
+    
+    client.set("products", "products......");
+    res.send('<h1>hello hello !! sdasd</h1>');
+
 });
+
+
+app.get("/data", async (req, res) =>{
+
+    const products = await client.get("products");
+    res.send(`<h1>hello hello !!</h1> <h2> ${products} </h2>`);
+});
+
 
 app.listen(PORT, ()=> console.log(`Server is running on port ${PORT}`));
 
