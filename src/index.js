@@ -69,7 +69,7 @@ app.get("/", (req, res) => {
 app.get("/data", async (req, res) =>{
 
     const products = await client.get("products");
-    res.send(`<h1>hello hello !!</h1> <h2> ${products} </h2>`);
+    res.send(`<h1>hello hello hello hello !!</h1> <h2> ${products} </h2>`);
 });
 
 

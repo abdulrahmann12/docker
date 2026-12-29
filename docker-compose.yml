@@ -2,6 +2,7 @@ version: '3.8'
 services:
   node-app:
     container_name: new-container
+    image: abdulrahmann12/docker:tagname
     ports:
       - "4000:4000"
     env_file:
