@@ -1,6 +1,7 @@
 const express = require("express");
 const mongoose = require("mongoose");
 const redis = require("redis");
+const { Client } = require("pg");
 
 const PORT = process.env.PORT || 4000;
 const app = express();
@@ -23,20 +24,39 @@ client.on("connect", () => {
 client.connect();
 
 
-// connect to MongoDB
+// connect to PostgreSQL
 const DB_USER = process.env.DB_USER || "root";
 const DB_PASSWORD = process.env.DB_PASSWORD || "example";
-const DB_HOST = process.env.DB_HOST || "mongo";
-const DB_PORT = process.env.DB_PORT || "27017";
+const PG_HOST = process.env.PG_HOST || "postgres";
+const PG_PORT = process.env.PG_PORT || "5432";
 const DB_NAME = process.env.DB_NAME || "mydatabase";
 
-const URI = `mongodb://${DB_USER}:${DB_PASSWORD}@${DB_HOST}:${DB_PORT}/${DB_NAME}?authSouccrce=admin`;
-
-mongoose.connect(URI).then(() => {
-    console.log("Connected to MongoDB");
-}).catch((err) => {
-    console.error("Error connecting to MongoDB:", err);
+const URI = `postgresql://${DB_USER}:${DB_PASSWORD}@${PG_HOST}:${PG_PORT}/${DB_NAME}`;
+const pgClient = new Client({
+    connectionString: URI,
 });
+pgClient.connect().then(() => {
+    console.log("Connected to PostgreSQL");
+}).catch((err) => {
+    console.error("Error connecting to PostgreSQL:", err);
+});
+
+
+
+// connect to MongoDB
+// const DB_USER = process.env.DB_USER || "root";
+// const DB_PASSWORD = process.env.DB_PASSWORD || "example";
+// const MONGO_HOST = process.env.MONGO_HOST || "mongo";
+// const MONGO_PORT = process.env.MONGO_PORT || "27017";
+// const DB_NAME = process.env.DB_NAME || "mydatabase";
+
+// const URI = `mongodb://${DB_USER}:${DB_PASSWORD}@${MONGO_HOST}:${MONGO_PORT}/${DB_NAME}?authSouccrce=admin`;
+
+// mongoose.connect(URI).then(() => {
+//     console.log("Connected to MongoDB");
+// }).catch((err) => {
+//     console.error("Error connecting to MongoDB:", err);
+// });
 
 app.get("/", (req, res) => {
     

@@ -7,34 +7,51 @@ services:
     env_file:
       - ./.env
     depends_on:
-      - mongo
+      postgres:
+        condition: service_healthy
 
-  mongo:
-    image: mongo
+  # mongo:
+  #   image: mongo
+  #   restart: always
+  #   environment:
+  #     MONGO_INITDB_ROOT_USERNAME: root
+  #     MONGO_INITDB_ROOT_PASSWORD: example
+  #   volumes:
+  #     - mongo-db:/data/db  # Mount a volume for MongoDB data persistence
+
+  # mongo-express:
+  #   image: mongo-express
+  #   restart: always
+  #   ports:
+  #     - 8081:8081
+  #   environment:
+  #     ME_CONFIG_MONGODB_URL: mongodb://root:example@mongo:27017/
+  #     ME_CONFIG_BASICAUTH_ENABLED: true
+  #     ME_CONFIG_BASICAUTH_USERNAME: root
+  #     ME_CONFIG_BASICAUTH_PASSWORD: example
+  #   depends_on:
+  #     - mongo
+
+
+  postgres:
+    image: postgres:18
     restart: always
-    environment:
-      MONGO_INITDB_ROOT_USERNAME: root
-      MONGO_INITDB_ROOT_PASSWORD: example
+    shm_size: 128mb
     volumes:
-      - mongo-db:/data/db  # Mount a volume for MongoDB data persistence
-
-  mongo-express:
-    image: mongo-express
-    restart: always
-    ports:
-      - 8081:8081
+      - postgres-db:/var/lib/postgresql
     environment:
-      ME_CONFIG_MONGODB_URL: mongodb://root:example@mongo:27017/
-      ME_CONFIG_BASICAUTH_ENABLED: true
-      ME_CONFIG_BASICAUTH_USERNAME: root
-      ME_CONFIG_BASICAUTH_PASSWORD: example
-
-    depends_on:
-      - mongo
+      POSTGRES_USER: root
+      POSTGRES_PASSWORD: example
+      POSTGRES_DB: mydatabase
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U root"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
   redis:
     image: redis
     depends_on:
-      - mongo
+      - postgres
 
   nginx:
     image: nginx:stable-alpine
@@ -49,3 +66,4 @@ services:
 
 volumes:
   mongo-db:
+  postgres-db:
