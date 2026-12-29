@@ -60,7 +60,7 @@ pgClient.connect().then(() => {
 
 app.get("/", (req, res) => {
     
-    client.set("products", "products......");
+    client.set("products", "products...... products...... products...... products...... products...... products...... products...... products...... products...... products...... products...... products...... products...... products...... products...... products...... products...... products...... products...... products...... products...... products...... products...... products...... products...... products...... products...... products...... products...... products...... products...... products...... products...... ");
     res.send('<h1>hello hello !! sdasd</h1>');
 
 });
