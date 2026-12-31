@@ -5,8 +5,8 @@ services:
     env_file:
       - ./.env
     depends_on:
-      postgres:
-        condition: service_healthy
+      - postgres
+      - redis
     deploy:
       replicas: 4
       placement:
