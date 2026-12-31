@@ -2,6 +2,7 @@ const express = require("express");
 const mongoose = require("mongoose");
 const redis = require("redis");
 const { Client } = require("pg");
+const os = require("os");
 
 const PORT = process.env.PORT || 4000;
 const app = express();
@@ -59,9 +60,9 @@ pgClient.connect().then(() => {
 // });
 
 app.get("/", (req, res) => {
-    
+    console.log(`Server is running on ${os.hostname()}`);
     client.set("products", "products...... products...... products...... products...... products...... products...... products...... products...... products...... products...... products...... products...... products...... products...... products...... products...... products...... products...... products...... products...... products...... products...... products...... products...... products...... products...... products...... products...... products...... products...... products...... products...... products...... ");
-    res.send('<h1>hello hello !! sdasd</h1>');
+    res.send('<h1>hello hello !! sdasdsdasdsdasdsdasdsdasdsdasd sdasdsdasdsdasdsdasdsdasdsdasd sdasdsdasdsdasdsdasdsdasd</h1>');
 
 });
 
@@ -69,7 +70,7 @@ app.get("/", (req, res) => {
 app.get("/data", async (req, res) =>{
 
     const products = await client.get("products");
-    res.send(`<h1>hello hello hello hello !!</h1> <h2> ${products} </h2>`);
+    res.send(`<h1>hello Abdulrahman Abdulrahman AbdulrahmanAbdulrahman !!</h1> <h2> ${products} </h2>`);
 });
 
 

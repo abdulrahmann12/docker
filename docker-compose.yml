@@ -1,15 +1,23 @@
 version: '3.8'
 services:
   node-app:
-    container_name: new-container
     image: abdulrahmann12/docker:tagname
-    ports:
-      - "4000:4000"
     env_file:
       - ./.env
     depends_on:
       postgres:
         condition: service_healthy
+    deploy:
+      replicas: 4
+      placement:
+        # max_replicas_per_node: 1
+      update_config:
+        parallelism: 2
+        delay: 10s
+      restart_policy:
+        condition: on-failure
+        delay: 5s
+
 
   # mongo:
   #   image: mongo
